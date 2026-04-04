@@ -2,10 +2,11 @@ const Author = require("../models/Author");
 
 exports.createAuthor = async (req, res) => {
     try {
-        const { name, bio } = req.body;
-        if (!name) return res.status(400).send("Name is required");
+        const { firstName, lastName, bio, dob } = req.body;
+        if (!firstName || !lastName) 
+            return res.status(400).send("First name and last name are required");
 
-        const author = await Author.create({ name, bio });
+        const author = await Author.create({ firstName, lastName, bio, dob });
         res.status(201).json(author);
     } catch (error) {
         res.status(500).send(error.message);

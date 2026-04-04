@@ -1,7 +1,8 @@
 const mongoose = require("mongoose");
 
 const authorSchema = new mongoose.Schema({
-    name: { type: String, required: true },
+    firstName:  { type: String, required: true },
+    lastName:   { type: String, required: true },
     bio:  { type: String },
     dob:  { type: Date },
 }, { timestamps: true });
